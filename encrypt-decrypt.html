@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Encrypt / Decrypt — AES & DES</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f7fa;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 2.4rem;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #34495e;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 1rem;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .btn {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #219150;
+    }
+    .btn-secondary {
+      background-color: #3498db;
+    }
+    .btn-secondary:hover {
+      background-color: #2980b9;
+    }
+    .btn-wrapper {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .output {
+      margin-top: 20px;
+    }
+    .output textarea {
+      background-color: #f0f2f5;
+      border-color: #bbbbbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Encrypt & Decrypt Text with AES / DES</h1>
+
+    <label for="algorithm">Choose Algorithm:</label>
+    <select id="algorithm">
+      <option value="AES">AES</option>
+      <option value="DES">DES</option>
+    </select>
+
+    <label for="key">Secret Key:</label>
+    <input type="text" id="key" placeholder="Enter secret key (do not share)" />
+
+    <label for="plaintext">Plaintext:</label>
+    <textarea id="plaintext" placeholder="Type your plaintext here"></textarea>
+
+    <div class="btn-wrapper">
+      <button class="btn" onclick="encrypt()">Encrypt</button>
+      <button class="btn" onclick="decrypt()">Decrypt</button>
+      <a href="index.html" class="btn btn-secondary">Back to Intro / Home</a>
+    </div>
+
+    <div class="output">
+      <label for="ciphertext">Ciphertext (Base64 encoded):</label>
+      <textarea id="ciphertext" readonly></textarea>
+
+      <label for="decrypted">Decrypted Text:</label>
+      <textarea id="decrypted" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    function encrypt() {
+      const algo = document.getElementById('algorithm').value;
+      const key = document.getElementById('key').value;
+      const text = document.getElementById('plaintext').value;
+
+      if (!key.trim() || !text.trim()) {
+        alert("Please enter both the key and the plaintext.");
+        return;
+      }
+
+      let ciphertext = "";
+      if (algo === "AES") {
+        ciphertext = CryptoJS.AES.encrypt(text, key).toString();
+      } else if (algo === "DES") {
+        ciphertext = CryptoJS.DES.encrypt(text, key).toString();
+      }
+
+      document.getElementById('ciphertext').value = ciphertext;
+      document.getElementById('decrypted').value = "";  // clear old decrypted
+    }
+
+    function decrypt() {
+      const algo = document.getElementById('algorithm').value;
+      const key = document.getElementById('key').value;
+      const ciphertext = document.getElementById('ciphertext').value;
+
+      if (!key.trim() || !ciphertext.trim()) {
+        alert("Please enter both the key and the ciphertext.");
+        return;
+      }
+
+      try {
+        let bytes;
+        if (algo === "AES") {
+          bytes = CryptoJS.AES.decrypt(ciphertext, key);
+        } else if (algo === "DES") {
+          bytes = CryptoJS.DES.decrypt(ciphertext, key);
+        }
+        const decryptedText = bytes.toString(CryptoJS.enc.Utf8);
+        if (!decryptedText) {
+          document.getElementById('decrypted').value = "Decryption failed — possibly wrong key or corrupted ciphertext.";
+        } else {
+          document.getElementById('decrypted').value = decryptedText;
+        }
+      } catch (err) {
+        document.getElementById('decrypted').value = "Error during decryption.";
+      }
+    }
+  </script>
+</body>
+</html>

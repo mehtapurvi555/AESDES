@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AES & DES — Introduction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f7fa;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #34495e;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #555555;
+    }
+
+    .image-wrapper {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .image-wrapper img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #dddddd;
+      border-radius: 4px;
+    }
+
+    .btn-wrapper {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn {
+      background-color: #3498db;
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Understanding AES & DES Encryption</h1>
+
+    <h2>What is AES (Advanced Encryption Standard)?</h2>
+    <p>
+      AES is a modern symmetric block cipher adopted by the U.S. government and now used worldwide. It operates on
+      blocks of <strong>128 bits</strong>, using a key size of <strong>128, 192, or 256 bits</strong>. AES features
+      multiple rounds of substitution, permutation, and mixing operations to provide strong security. It is efficient in
+      both software and hardware and resistant to most known cryptanalytic attacks when used correctly.
+    </p>
+
+
+    <h2>What is DES (Data Encryption Standard)?</h2>
+    <p>
+      DES is an older symmetric-key algorithm standardized in the 1970s. It uses a block size of <strong>64
+        bits</strong> and a key size of <strong>56 bits</strong> (often shown as 64 bits with 8 bits reserved for
+      parity). Due to its smaller key size, DES is vulnerable to brute‑force attacks in modern computing environments.
+      Variants like 3DES (Triple DES) were developed to extend its effective strength. Today, DES is mostly of
+      historical or educational interest.
+    </p>
+    <div class="image-wrapper">
+      <img
+        src="\aes des.png"
+        alt="DES Network Diagram">
+    </div>
+
+    <div class="btn-wrapper">
+      <a href="encrypt-decrypt.html" class="btn">Proceed to Encrypt / Decrypt</a>
+    </div>
+  </div>
+</body>
+
+</html>
